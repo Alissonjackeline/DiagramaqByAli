@@ -1,4 +1,3 @@
-import logo from "../../assets/logo.png";
 interface Props {
   value: string;
   onChange: (value: string) => void;
@@ -10,11 +9,11 @@ export default function EditableTitle({ value, onChange, label = "Nombre del pro
   return (
     <div className="group flex max-w-xl items-center gap-3 border-b-2 border-dashed border-gray-400 pb-0.5 transition-colors focus-within:border-solid focus-within:border-azul hover:border-solid hover:border-azul">
 
-      <img
+      {/* <img
         src={logo}
         alt="Logo DiagramaqByAli"
         className="h-12 w-12 shrink-0 object-contain"
-      />
+      /> */}
 
       <input
         id="nombre"
