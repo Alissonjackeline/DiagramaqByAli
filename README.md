@@ -1,4 +1,4 @@
-# Matriz de riesgos editable (React + TypeScript + Tailwind)
+# DiagramByAli (React + TypeScript + Tailwind)
 
 ```bash
 npm install

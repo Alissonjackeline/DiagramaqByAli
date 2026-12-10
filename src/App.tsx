@@ -2,10 +2,10 @@ import { useMemo, useState } from "react";
 import type { Dd } from "./types";
 import { loadInitial, save } from "./lib/storage";
 import { useAutosave } from "./hooks/useAutosave";
-import { TABS } from "./config/tabs";
+import { NAV_GROUPS, TABS } from "./config/tabs";
 import EditableTitle from "./components/ui/EditableTitle";
-import SaveStatus from "./components/ui/SaveStatus";
-import TabNav from "./components/ui/TabNav";
+import NavBar from "./components/ui/NavBar";
+import logo from "./assets/logo.png";
 
 export default function App() {
   const [init] = useState(loadInitial);
@@ -30,18 +30,22 @@ export default function App() {
   const active = TABS.find((t) => t.id === tab);
 
   return (
-    <main className="mx-auto max-w-[1180px] px-4 pb-14 pt-6 max-md:px-3 max-md:pb-10 max-md:pt-4">
-      <EditableTitle value={nombre} onChange={setNombre} />
-      {/* <div className="mt-1">
-        <SaveStatus {...status} />
-      </div> */}
-      {/* <p className="mb-4 text-[.8rem] text-mut">
-        Edita cualquier celda, agrega o elimina riesgos. El mapa de calor y el gráfico se actualizan solos y todo se guarda en tu navegador.
-      </p> */}
+    <>
+      <NavBar
+        brand={
+          <>
+            <img src={logo} alt="Logo DiagramaqByAli" className="mr-2 h-9 w-auto shrink-0 object-contain" />
+            <EditableTitle value={nombre} onChange={setNombre} />
+          </>
+        }
+        groups={NAV_GROUPS}
+        active={tab}
+        onSelect={setTab}
+      />
 
-      <TabNav tabs={TABS} active={tab} onSelect={setTab} />
-
-      {active?.render({ nombre, R, setR, I, setI, plant, setPlant, D, setDd })}
-    </main>
+      <main className="mx-auto max-w-295 px-4 pb-14 pt-6 max-md:px-3 max-md:pb-10 max-md:pt-4">
+        {active?.render({ nombre, R, setR, I, setI, plant, setPlant, D, setDd })}
+      </main>
+    </>
   );
 }

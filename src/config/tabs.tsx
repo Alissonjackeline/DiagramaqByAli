@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { NavGroup } from "../components/ui/NavBar";
 import type { Dd, Ishi, PlantState, Riesgo } from "../types";
 import { DG } from "../lib/diagrams";
 import DiagramTab from "../components/tabs/DiagramTab";
@@ -29,7 +30,7 @@ export interface TabDef {
 
 /**
  * Registro de pestañas. Para agregar una nueva solo se añade un elemento aquí
- * (o un diagrama en lib/diagrams); App y TabNav no cambian.
+ * (o un diagrama en lib/diagrams); App y NavBar no cambian.
  */
 export const TABS: TabDef[] = [
   { id: "matriz", label: "Matriz", render: (c) => <MatrizTab nombre={c.nombre} R={c.R} setR={c.setR} /> },
@@ -45,3 +46,22 @@ export const TABS: TabDef[] = [
     })
   ),
 ];
+
+/**
+ * Agrupación del navbar: cada grupo es un menú desplegable.
+ * Los ids deben existir en TABS (ver arriba y lib/diagrams).
+ */
+const GROUPS: { id: string; label: string; ids: string[] }[] = [
+  { id: "evaluacion", label: "Evaluación", ids: ["matriz", "foda", "bia", "radar"] },
+  { id: "causas", label: "Causas y amenazas", ids: ["ishi", "pareto", "fta", "ata", "bow"] },
+  { id: "flujos", label: "Flujos y respuesta", ids: ["frie", "plant", "finc", "red", "gantt"] },
+];
+
+export const NAV_GROUPS: NavGroup[] = GROUPS.map((g) => ({
+  id: g.id,
+  label: g.label,
+  items: g.ids.flatMap((id) => {
+    const t = TABS.find((x) => x.id === id);
+    return t ? [{ id: t.id, label: t.label }] : [];
+  }),
+}));
