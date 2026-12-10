@@ -32,9 +32,9 @@ export default function App() {
   return (
     <main className="mx-auto max-w-[1180px] px-4 pb-14 pt-6 max-md:px-3 max-md:pb-10 max-md:pt-4">
       <EditableTitle value={nombre} onChange={setNombre} />
-      <div className="mt-1">
+      {/* <div className="mt-1">
         <SaveStatus {...status} />
-      </div>
+      </div> */}
       {/* <p className="mb-4 text-[.8rem] text-mut">
         Edita cualquier celda, agrega o elimina riesgos. El mapa de calor y el gráfico se actualizan solos y todo se guarda en tu navegador.
       </p> */}
