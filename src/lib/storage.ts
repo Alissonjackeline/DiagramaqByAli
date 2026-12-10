@@ -17,7 +17,7 @@ export interface AppData {
 
 export function loadInitial(): AppData {
   let okLS = true;
-  let nombre = "Matriz de riesgos";
+  let nombre = "Nombre del proyecto";
   let R = defaultRisks();
   let I = defaultIshi();
   let saved: Record<string, any> = {};
