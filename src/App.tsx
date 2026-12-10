@@ -34,7 +34,7 @@ export default function App() {
       <NavBar
         brand={
           <>
-            <img src={logo} alt="Logo DiagramaqByAli" className="mr-2 h-9 w-auto shrink-0 object-contain" />
+            <img src={logo} alt="Logo DiagramByAli" className="mr-2 h-9 w-auto shrink-0 object-contain" />
             <EditableTitle value={nombre} onChange={setNombre} />
           </>
         }
