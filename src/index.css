@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Tokens de diseño (se usan como bg-vio, text-mut, border-line, etc.) */
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-fondo: #f4f5f8;
+  --color-ink: #14161a;
+  --color-mut: #6b7280;
+  --color-line: #e3e6eb;
+  --color-soft: #f7f8fa;
+  --color-vio: #7c3aed;
+  --color-azul: #146bfd;
+  --color-rojo: #e63941;
+  --color-borde: #cfd4db;
+
+  /* mismo punto de quiebre que la versión anterior (760 px) */
+  --breakpoint-md: 47.5rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    @apply bg-fondo font-sans text-[15px] leading-normal text-ink;
+  }
+}
