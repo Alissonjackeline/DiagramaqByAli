@@ -32,7 +32,7 @@ function dPareto(d: Dd, name: string) {
   a.forEach((r, i) => {
     const h = (r.v / mx) * ph, bx = pl + i * slot + (slot - bw) / 2, pv = c / tot;
     c += r.v;
-    x.fillStyle = pv < 0.8 ? "#7c3aed" : "#c4b5fd";
+    x.fillStyle = pv < 0.8 ? "#146bfd" : "#146cfa";
     x.fillRect(bx, base - h, bw, h);
     x.fillStyle = "#14161a";
     x.font = `600 11px ${FONT}`;
@@ -333,10 +333,10 @@ function dRadar(d: Dd, name: string) {
     });
   };
   if (hb) ser("b", "rgba(0,137,42,.08)", "#00892a", [6, 4]);
-  ser("a", "rgba(124,58,237,.25)", "#7c3aed");
+  ser("a", "rgba(124,58,237,.25)", "#146bfd");
   x.font = `500 12px ${FONT}`;
   x.textAlign = "left";
-  x.fillStyle = "#7c3aed";
+  x.fillStyle = "#146bfd";
   x.fillRect(cx - 90, H - 28, 14, 10);
   x.fillStyle = "#14161a";
   x.fillText("Actual", cx - 70, H - 23);
@@ -426,7 +426,7 @@ function dNet(d: Dd, name: string) {
   z.forEach((q, i) => {
     const bx = pad + i * (cw + gx);
     box(x, bx, top, cw, H - top - pad, "#f7f8fa", "#cfd4db", 14);
-    x.fillStyle = "#7c3aed";
+    x.fillStyle = "#146bfd";
     x.font = `700 14px ${FONT}`;
     x.textAlign = "center";
     x.fillText(fit(x, q.n, cw - 20), bx + cw / 2, top + 22);
@@ -449,7 +449,7 @@ function dNet(d: Dd, name: string) {
       x.textAlign = "center";
       x.fillText(fit(x, t, cw - 50), bx + cw / 2, y + 13.5);
     });
-    if (i < n - 1) arrow(x, bx + cw, y0 + (m * (nh + ng)) / 2, bx + cw + gx, y0 + (m * (nh + ng)) / 2, "#7c3aed");
+    if (i < n - 1) arrow(x, bx + cw, y0 + (m * (nh + ng)) / 2, bx + cw + gx, y0 + (m * (nh + ng)) / 2, "#146bfd");
   });
   return cv;
 }
@@ -569,7 +569,7 @@ export const DG: DiagramDef[] = [
     h: "Un paso por línea. Si termina en <code>?</code> se dibuja como decisión.",
     f: [["d", "Pasos", 9]],
     v: { d: "Establecer el contexto\nIdentificar riesgos\nAnalizar riesgos\nEvaluar riesgos\n¿Riesgo aceptable?\nTratar el riesgo\nMonitorear y revisar\nComunicar y consultar" },
-    draw: (d, n) => dFlow(d, "Flujo de gestión de riesgos", "#f1eaff", "#7c3aed", n),
+    draw: (d, n) => dFlow(d, "Flujo de gestión de riesgos", "#f1eaff", "#146bfd", n),
   },
   {
     id: "finc", tab: "Respuesta a incidentes", t: "Flujo de respuesta a incidentes",

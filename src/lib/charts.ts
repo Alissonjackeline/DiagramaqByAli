@@ -44,7 +44,7 @@ export function heatCanvas(R: Riesgo[], name: string) {
           const py = y + ch / 2 + (rw - (rows - 1) / 2) * 26;
           x.beginPath();
           x.arc(px, py, 11, 0, Math.PI * 2);
-          x.fillStyle = "#7c3aed";
+          x.fillStyle = "#146bfd";
           x.fill();
           x.fillStyle = "#fff";
           x.font = `700 11px ${FONT}`;
@@ -132,7 +132,7 @@ export function ishiCanvas(I: Ishi, name: string) {
   x.lineTo(sx1, sy);
   x.stroke();
   rr(x, sx1, sy - headH / 2, headW, headH, 12);
-  x.fillStyle = "#7c3aed";
+  x.fillStyle = "#146bfd";
   x.fill();
   x.font = `700 14px ${FONT}`;
   x.fillStyle = "#fff";
@@ -156,7 +156,7 @@ export function ishiCanvas(I: Ishi, name: string) {
     const ll = Math.min(slot - 24, 190);
     const ls = causes(c.c);
     const n = ls.length;
-    x.strokeStyle = "#7c3aed";
+    x.strokeStyle = "#146bfd";
     x.lineWidth = 2;
     x.beginPath();
     x.moveTo(lx, y1);
@@ -166,10 +166,10 @@ export function ishiCanvas(I: Ishi, name: string) {
     rr(x, lx - 65, ry, 130, 28, 8);
     x.fillStyle = "#f1eaff";
     x.fill();
-    x.strokeStyle = "#7c3aed";
+    x.strokeStyle = "#146bfd";
     x.lineWidth = 1.2;
     x.stroke();
-    x.fillStyle = "#7c3aed";
+    x.fillStyle = "#146bfd";
     x.font = `700 13px ${FONT}`;
     x.textAlign = "center";
     x.fillText(fit(x, c.n || "Categoría", 118), lx, ry + 14.5);
@@ -185,7 +185,7 @@ export function ishiCanvas(I: Ishi, name: string) {
       x.stroke();
       x.beginPath();
       x.arc(px, py, 2.5, 0, Math.PI * 2);
-      x.fillStyle = "#7c3aed";
+      x.fillStyle = "#146bfd";
       x.fill();
       x.fillStyle = "#14161a";
       x.font = `400 12px ${FONT}`;
