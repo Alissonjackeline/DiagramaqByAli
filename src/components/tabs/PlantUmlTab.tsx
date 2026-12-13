@@ -92,7 +92,7 @@ export default function PlantUmlTab({ plant, setPlant }: Props) {
   return (
     <Card
       title="Diagramas PlantUML"
-      description="Elige el tipo de diagrama, edita el código y la imagen se genera sola. Necesita internet: el código se envía al servidor público de PlantUML (plantuml.com) para dibujarlo."
+      description="Elige el tipo de diagrama, edita el código y la imagen se genera sola."
     >
       <FieldGrid>
         <div>
